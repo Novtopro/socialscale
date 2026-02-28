@@ -1,0 +1,34 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  creator: one
+  title: Post One
+  social_media_url: https://example.com/1
+  social_media_provider: instagram
+
+two:
+  creator: two
+  title: Post Two
+  social_media_url: https://example.com/2
+  social_media_provider: tiktok
+
+# == Schema Information
+#
+# Table name: contents
+#
+#  id                    :integer          not null, primary key
+#  social_media_provider :string(50)       not null
+#  social_media_url      :string           not null
+#  title                 :string           not null
+#  created_at            :datetime         not null
+#  updated_at            :datetime         not null
+#  creator_id            :integer          not null
+#
+# Indexes
+#
+#  index_contents_on_creator_id  (creator_id)
+#
+# Foreign Keys
+#
+#  creator_id  (creator_id => creators.id)
+#
