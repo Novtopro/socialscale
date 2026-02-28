@@ -14,6 +14,6 @@ Rails.application.routes.draw do
 
   root "home#index"
   resources :creators, only: %i[index show] do
-    resources :contents, only: %i[index create]
+    resources :contents, only: %i[new create edit update]
   end
 end

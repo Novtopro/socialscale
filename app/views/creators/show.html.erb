@@ -1,4 +1,149 @@
-<div>
-  <h1 class="font-bold text-4xl">Creators#show</h1>
-  <p>Find me in app/views/creators/show.html.erb</p>
+<div class="mb-6">
+  <%= link_to creators_path, class: "inline-flex items-center gap-1 text-sm text-gray-500 hover:text-indigo-600 transition-colors" do %>
+    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+      <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
+    </svg>
+    Back to Creators
+  <% end %>
 </div>
+
+<div class="bg-white shadow-sm ring-1 ring-gray-900/5 rounded-xl mb-8">
+  <div class="px-6 py-5 sm:flex sm:items-start sm:justify-between">
+    <div class="flex items-center gap-4">
+      <div class="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-100 text-lg font-bold text-indigo-700">
+        <%= @creator.name[0].upcase %>
+      </div>
+      <div>
+        <h1 class="text-xl font-bold text-gray-900"><%= @creator.name %></h1>
+        <p class="mt-0.5 text-sm text-gray-500"><%= @creator.email %></p>
+        <div class="mt-2">
+          <span class="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-600/20">
+            <%= pluralize(@creator.contents_count, "content item") %>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 sm:mt-0">
+      <%= link_to new_creator_content_path(@creator),
+        class: "inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition-colors" do %>
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+        </svg>
+        Add Content
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+  <h2 class="text-lg font-semibold text-gray-900">Content</h2>
+  <div class="flex flex-wrap gap-1.5">
+    <%= link_to "All", creator_path(@creator),
+      class: "rounded-full px-3 py-1.5 text-xs font-medium transition-colors #{params[:provider].blank? ? 'bg-indigo-600 text-white shadow-sm' : 'bg-white text-gray-600 ring-1 ring-gray-300 hover:bg-gray-50'}" %>
+    <% Content.social_media_providers.each_key do |provider| %>
+      <% badge_colors = case provider
+           when "instagram" then params[:provider] == provider ? "bg-pink-600 text-white shadow-sm" : "bg-white text-gray-600 ring-1 ring-gray-300 hover:bg-gray-50"
+           when "tiktok" then params[:provider] == provider ? "bg-cyan-600 text-white shadow-sm" : "bg-white text-gray-600 ring-1 ring-gray-300 hover:bg-gray-50"
+           when "youtube" then params[:provider] == provider ? "bg-red-600 text-white shadow-sm" : "bg-white text-gray-600 ring-1 ring-gray-300 hover:bg-gray-50"
+         end %>
+      <%= link_to provider.capitalize, creator_path(@creator, provider: provider),
+        class: "rounded-full px-3 py-1.5 text-xs font-medium transition-colors #{badge_colors}" %>
+    <% end %>
+  </div>
+</div>
+
+<div class="space-y-3">
+  <% @contents.each do |content| %>
+    <div class="bg-white shadow-sm ring-1 ring-gray-900/5 rounded-xl p-4 sm:p-5 flex items-center justify-between gap-4 hover:ring-gray-300 transition-all">
+      <div class="flex-1 min-w-0">
+        <h3 class="text-sm font-semibold text-gray-900 truncate"><%= content.title %></h3>
+        <div class="mt-1.5 flex flex-wrap items-center gap-2">
+          <% badge_class = case content.social_media_provider
+               when "instagram" then "bg-pink-50 text-pink-700 ring-pink-600/20"
+               when "tiktok" then "bg-cyan-50 text-cyan-700 ring-cyan-600/20"
+               when "youtube" then "bg-red-50 text-red-700 ring-red-600/20"
+             end %>
+          <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset <%= badge_class %>">
+            <%= content.social_media_provider.capitalize %>
+          </span>
+          <%= link_to content.social_media_url, content.social_media_url, target: "_blank", rel: "noopener noreferrer",
+            class: "text-xs text-gray-400 hover:text-indigo-600 truncate max-w-xs transition-colors" %>
+        </div>
+      </div>
+      <div class="shrink-0">
+        <%= link_to edit_creator_content_path(@creator, content),
+          class: "inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-medium text-gray-700 bg-white ring-1 ring-gray-300 hover:bg-gray-50 transition-colors" do %>
+          <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <path d="m5.433 13.917 1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65Z" />
+            <path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5Z" />
+          </svg>
+          Edit
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @contents.empty? %>
+    <div class="text-center py-12 bg-white rounded-xl shadow-sm ring-1 ring-gray-900/5">
+      <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+      </svg>
+      <h3 class="mt-2 text-sm font-semibold text-gray-900">No content found</h3>
+      <p class="mt-1 text-sm text-gray-500">
+        <% if params[:provider].present? %>
+          No <%= params[:provider] %> content yet.
+        <% else %>
+          Get started by adding content for this creator.
+        <% end %>
+      </p>
+      <div class="mt-4">
+        <%= link_to new_creator_content_path(@creator), class: "inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-500" do %>
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+          </svg>
+          Add Content
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if @pagy.last > 1 %>
+  <nav class="mt-8 flex items-center justify-between border-t border-gray-200 pt-4" aria-label="Pagination">
+    <div class="flex flex-1">
+      <% if @pagy.previous %>
+        <a href="<%= @pagy.page_url(@pagy.previous) %>"
+           class="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-gray-700 bg-white ring-1 ring-gray-300 hover:bg-gray-50 transition-colors">
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M12.79 5.23a.75.75 0 01-.02 1.06L8.832 10l3.938 3.71a.75.75 0 11-1.04 1.08l-4.5-4.25a.75.75 0 010-1.08l4.5-4.25a.75.75 0 011.06.02z" clip-rule="evenodd" />
+          </svg>
+          Previous
+        </a>
+      <% end %>
+    </div>
+    <div class="hidden sm:flex sm:items-center sm:gap-1">
+      <% (1..@pagy.last).each do |page_num| %>
+        <% if page_num == @pagy.page %>
+          <span class="inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium bg-indigo-600 text-white"><%= page_num %></span>
+        <% else %>
+          <a href="<%= @pagy.page_url(page_num) %>"
+             class="inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"><%= page_num %></a>
+        <% end %>
+      <% end %>
+    </div>
+    <p class="text-sm text-gray-500 sm:hidden">
+      Page <%= @pagy.page %> of <%= @pagy.last %>
+    </p>
+    <div class="flex flex-1 justify-end">
+      <% if @pagy.next %>
+        <a href="<%= @pagy.page_url(@pagy.next) %>"
+           class="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-gray-700 bg-white ring-1 ring-gray-300 hover:bg-gray-50 transition-colors">
+          Next
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
+          </svg>
+        </a>
+      <% end %>
+    </div>
+  </nav>
+<% end %>

@@ -1,10 +1,12 @@
 class Content < ApplicationRecord
-  belongs_to :creator
+  belongs_to :creator, counter_cache: true
 
   enum :social_media_provider, { instagram: "instagram", tiktok: "tiktok", youtube: "youtube" }
 
   validates :title, presence: true
-  validates :social_media_url, presence: true, format: URI::DEFAULT_PARSER.make_regexp(%w[http https])
+  validates :social_media_url, presence: true,
+    format: { with: URI::DEFAULT_PARSER.make_regexp(%w[http https]), message: "must be a valid URL" }
+  validates :social_media_provider, presence: true
 end
 
 # == Schema Information

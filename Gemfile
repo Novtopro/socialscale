@@ -54,6 +54,10 @@ gem "image_processing", "~> 1.2"
 # https://github.com/nebulab/simple_command
 gem "simple_command"
 
+# Pagination
+# https://github.com/ddnexus/pagy
+gem 'pagy', '~> 43.3'
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

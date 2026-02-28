@@ -1,24 +1,33 @@
-# README
+# SocialScale — Social Content Management Application
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A web-based content management dashboard built with **Ruby on Rails 8** and **Tailwind CSS**, designed for managing social media content created by influencers across Instagram, TikTok, and YouTube.
 
-Things you may want to cover:
+## Setup
 
-* Ruby version
+### Prerequisites
 
-* System dependencies
+- Ruby 3.2+
+- Node.js (for Tailwind CSS compilation)
 
-* Configuration
+### Installation
 
-* Database creation
+```bash
+git clone <repository-url>
+cd socialscale
+bundle install
+bin/rails db:setup
+```
 
-* Database initialization
+### Running the Application
 
-* How to run the test suite
+```bash
+bin/dev
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+This starts both the Rails server and Tailwind CSS watcher. Visit `http://localhost:3000`.
 
-* Deployment instructions
+### Running Tests
 
-* ...
+```bash
+bin/rails test
+```
