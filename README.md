@@ -12,7 +12,7 @@ A web-based content management dashboard built with **Ruby on Rails 8** and **Ta
 ### Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Novtopro/socialscale.git
 cd socialscale
 bundle install
 bin/rails db:setup
